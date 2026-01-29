@@ -1,0 +1,1013 @@
+{
+	"info": {
+		"_postman_id": "dicoding-forum-api",
+		"name": "Dicoding Forum API",
+		"description": "Dummy API untuk Dicoding Forum - submission kelas",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{authToken}}",
+				"type": "string"
+			}
+		]
+	},
+	"item": [
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Register User",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set('userId', jsonData.data.user.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"register"
+							]
+						},
+						"description": "Register a new user"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/users",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"users"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"status\": \"success\",\n    \"message\": \"User created\",\n    \"data\": {\n        \"user\": {\n            \"id\": \"user-123\",\n            \"name\": \"John Doe\",\n            \"email\": \"john@example.com\",\n            \"avatar\": \"https://generated-image-url.jpg\"\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set('authToken', jsonData.data.token);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"login"
+							]
+						},
+						"description": "Login user and get authentication token"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/login",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"login"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"status\": \"success\",\n    \"message\": \"ok\",\n    \"data\": {\n        \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImRpbWFzMiIsIm5hbWUiOiJEaW1hcyBTYXB1dHJhIiwicGhvdG8iOiJodHRwczovL3VpLWF2YXRhcnMuY29tL2FwaS8_bmFtZT1EaW1hcyBTYXB1dHJhJmJhY2tncm91bmQ9cmFuZG9tIiwiaXNfcGVybWFuZW50IjpmYWxzZSwiaWF0IjoxNjYzODQwNzY0fQ._HrzpinFYX_m9WfvM-lGCdVrnhnaGHhzt1e6eATE1Iw\"\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "See All Users",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/users",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"users"
+							]
+						},
+						"description": "Get all registered users"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/users",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"users"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"status\": \"success\",\n    \"message\": \"ok\",\n    \"data\": {\n        \"users\": [\n            {\n                \"id\": \"john_doe\",\n                \"name\": \"John Doe\",\n                \"email\": \"john@example.com\",\n                \"avatar\": \"https://generated-image-url.jpg\"\n            },\n            {\n                \"id\": \"jane_doe\",\n                \"name\": \"Jane Doe\",\n                \"email\": \"jane@example.com\",\n                \"avatar\": \"https://generated-image-url.jpg\"\n            },\n            {\n                \"id\": \"fulan\",\n                \"name\": \"Si Fulan\",\n                \"email\": \"fulan@example.com\",\n                \"avatar\": \"https://generated-image-url.jpg\"\n            }\n        ]\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "See Own Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/users/me",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"users",
+								"me"
+							]
+						},
+						"description": "Get currently logged in user profile"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/users/me",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"users",
+										"me"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"status\": \"success\",\n    \"message\": \"ok\",\n    \"data\": {\n        \"user\": {\n            \"id\": \"john_doe\",\n            \"name\": \"John Doe\",\n            \"email\": \"john@example.com\",\n            \"avatar\": \"https://generated-image-url.jpg\"\n        }\n    }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Threads",
+			"item": [
+				{
+					"name": "Create Thread",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set('threadId', jsonData.data.thread.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Thread Pertama\",\n    \"body\": \"Ini adalah thread pertama\",\n    \"category\": \"General\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/threads",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"threads"
+							]
+						},
+						"description": "Create a new thread (requires authentication)"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"title\": \"Thread Pertama\",\n    \"body\": \"Ini adalah thread pertama\",\n    \"category\": \"General\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/threads",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"threads"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"status\": \"success\",\n    \"message\": \"Thread created\",\n    \"data\": {\n        \"thread\": {\n            \"id\": \"thread-1\",\n            \"title\": \"Thread Pertama\",\n            \"body\": \"Ini adalah thread pertama\",\n            \"category\": \"General\",\n            \"createdAt\": \"2021-06-21T07:00:00.000Z\",\n            \"ownerId\": \"users-1\",\n            \"upVotesBy\": [],\n            \"downVotesBy\": [],\n            \"totalComments\": 0\n        }\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "See All Threads",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/threads",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"threads"
+							]
+						},
+						"description": "Get all threads"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/threads",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"threads"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"status\": \"success\",\n    \"message\": \"ok\",\n    \"data\": {\n        \"threads\": [\n            {\n                \"id\": \"thread-1\",\n                \"title\": \"Thread Pertama\",\n                \"body\": \"Ini adalah thread pertama\",\n                \"category\": \"General\",\n                \"createdAt\": \"2021-06-21T07:00:00.000Z\",\n                \"ownerId\": \"users-1\",\n                \"upVotesBy\": [],\n                \"downVotesBy\": [],\n                \"totalComments\": 0\n            },\n            {\n                \"id\": \"thread-2\",\n                \"title\": \"Thread Kedua\",\n                \"body\": \"Ini adalah thread kedua\",\n                \"category\": \"General\",\n                \"createdAt\": \"2021-06-21T07:00:00.000Z\",\n                \"ownerId\": \"users-2\",\n                \"upVotesBy\": [],\n                \"downVotesBy\": [],\n                \"totalComments\": 0\n            }\n        ]\n    }\n}"
+						}
+					]
+				},
+				{
+					"name": "See Detail Thread",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/threads/{{threadId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"threads",
+								"{{threadId}}"
+							]
+						},
+						"description": "Get thread details by ID"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/threads/thread-1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"threads",
+										"thread-1"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"status\": \"success\",\n    \"message\": \"ok\",\n    \"data\": {\n        \"detailThread\": {\n            \"id\": \"thread-1\",\n            \"title\": \"Thread Pertama\",\n            \"body\": \"Ini adalah thread pertama\",\n            \"category\": \"General\",\n            \"createdAt\": \"2021-06-21T07:00:00.000Z\",\n            \"owner\": {\n                \"id\": \"users-1\",\n                \"name\": \"John Doe\",\n                \"avatar\": \"https://generated-image-url.jpg\"\n            },\n            \"upVotesBy\": [],\n            \"downVotesBy\": [],\n            \"comments\": [\n                {\n                    \"id\": \"comment-1\",\n                    \"content\": \"Ini adalah komentar pertama\",\n                    \"createdAt\": \"2021-06-21T07:00:00.000Z\",\n                    \"owner\": {\n                        \"id\": \"users-1\",\n                        \"name\": \"John Doe\",\n                        \"avatar\": \"https://generated-image-url.jpg\"\n                    },\n                    \"upVotesBy\": [],\n                    \"downVotesBy\": []\n                }\n            ]\n        }\n    }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Comments",
+			"item": [
+				{
+					"name": "Create Comment",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    const jsonData = pm.response.json();",
+									"    pm.environment.set('commentId', jsonData.data.comment.id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"Ini adalah komentar pertama\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/threads/{{threadId}}/comments",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"threads",
+								"{{threadId}}",
+								"comments"
+							]
+						},
+						"description": "Create a comment on a thread (requires authentication)"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"content\": \"Ini adalah komentar pertama\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/threads/thread-1/comments",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"threads",
+										"thread-1",
+										"comments"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"status\": \"success\",\n    \"message\": \"Comment created\",\n    \"data\": {\n        \"comment\": {\n            \"id\": \"comment-1\",\n            \"content\": \"Ini adalah komentar pertama\",\n            \"createdAt\": \"2021-06-21T07:00:00.000Z\",\n            \"upVotesBy\": [],\n            \"downVotesBy\": [],\n            \"owner\": {\n                \"id\": \"users-1\",\n                \"name\": \"John Doe\",\n                \"email\": \"john@example.com\"\n            }\n        }\n    }\n}"
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Votes",
+			"item": [
+				{
+					"name": "Thread Votes",
+					"item": [
+						{
+							"name": "Up-vote Thread",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/threads/{{threadId}}/up-vote",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"threads",
+										"{{threadId}}",
+										"up-vote"
+									]
+								},
+								"description": "Upvote a thread (requires authentication)"
+							},
+							"response": [
+								{
+									"name": "Success Response",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{authToken}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/threads/thread-1/up-vote",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"threads",
+												"thread-1",
+												"up-vote"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"message\": \"Thread upvoted\",\n    \"data\": {\n        \"vote\": {\n            \"id\": \"vote-1\",\n            \"userId\": \"users-1\",\n            \"threadId\": \"thread-1\",\n            \"voteType\": 1\n        }\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Down-vote Thread",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/threads/{{threadId}}/down-vote",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"threads",
+										"{{threadId}}",
+										"down-vote"
+									]
+								},
+								"description": "Downvote a thread (requires authentication)"
+							},
+							"response": [
+								{
+									"name": "Success Response",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{authToken}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/threads/thread-1/down-vote",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"threads",
+												"thread-1",
+												"down-vote"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"message\": \"Thread downvoted\",\n    \"data\": {\n        \"vote\": {\n            \"id\": \"vote-1\",\n            \"userId\": \"users-1\",\n            \"threadId\": \"thread-1\",\n            \"voteType\": -1\n        }\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Neutralize Thread Vote",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/threads/{{threadId}}/neutral-vote",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"threads",
+										"{{threadId}}",
+										"neutral-vote"
+									]
+								},
+								"description": "Neutralize thread vote (requires authentication)"
+							},
+							"response": [
+								{
+									"name": "Success Response",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{authToken}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/threads/thread-1/neutral-vote",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"threads",
+												"thread-1",
+												"neutral-vote"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"message\": \"Thread vote neutralized\",\n    \"data\": {\n        \"vote\": {\n            \"id\": \"vote-1\",\n            \"userId\": \"users-1\",\n            \"threadId\": \"thread-1\",\n            \"voteType\": 0\n        }\n    }\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "Comment Votes",
+					"item": [
+						{
+							"name": "Up-vote Comment",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/threads/{{threadId}}/comments/{{commentId}}/up-vote",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"threads",
+										"{{threadId}}",
+										"comments",
+										"{{commentId}}",
+										"up-vote"
+									]
+								},
+								"description": "Upvote a comment (requires authentication)"
+							},
+							"response": [
+								{
+									"name": "Success Response",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{authToken}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/threads/thread-1/comments/comment-1/up-vote",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"threads",
+												"thread-1",
+												"comments",
+												"comment-1",
+												"up-vote"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"message\": \"Comment upvoted\",\n    \"data\": {\n        \"vote\": {\n            \"id\": \"vote-1\",\n            \"userId\": \"users-1\",\n            \"commentId\": \"comment-1\",\n            \"voteType\": 1\n        }\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Down-vote Comment",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/threads/{{threadId}}/comments/{{commentId}}/down-vote",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"threads",
+										"{{threadId}}",
+										"comments",
+										"{{commentId}}",
+										"down-vote"
+									]
+								},
+								"description": "Downvote a comment (requires authentication)"
+							},
+							"response": [
+								{
+									"name": "Success Response",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{authToken}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/threads/thread-1/comments/comment-1/down-vote",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"threads",
+												"thread-1",
+												"comments",
+												"comment-1",
+												"down-vote"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"message\": \"Comment downvoted\",\n    \"data\": {\n        \"vote\": {\n            \"id\": \"vote-1\",\n            \"userId\": \"users-1\",\n            \"commentId\": \"comment-1\",\n            \"voteType\": -1\n        }\n    }\n}"
+								}
+							]
+						},
+						{
+							"name": "Neutralize Comment Vote",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{authToken}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/threads/{{threadId}}/comments/{{commentId}}/neutral-vote",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"threads",
+										"{{threadId}}",
+										"comments",
+										"{{commentId}}",
+										"neutral-vote"
+									]
+								},
+								"description": "Neutralize comment vote (requires authentication)"
+							},
+							"response": [
+								{
+									"name": "Success Response",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Authorization",
+												"value": "Bearer {{authToken}}",
+												"type": "text"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/threads/thread-1/comments/comment-1/neutral-vote",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"threads",
+												"thread-1",
+												"comments",
+												"comment-1",
+												"neutral-vote"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [],
+									"cookie": [],
+									"body": "{\n    \"status\": \"success\",\n    \"message\": \"Comment vote neutralized\",\n    \"data\": {\n        \"vote\": {\n            \"id\": \"vote-1\",\n            \"userId\": \"users-1\",\n            \"commentId\": \"comment-1\",\n            \"voteType\": 0\n        }\n    }\n}"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Leaderboards",
+			"item": [
+				{
+					"name": "See Leaderboards",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/leaderboards",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"leaderboards"
+							]
+						},
+						"description": "Get leaderboards showing top users"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/leaderboards",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"leaderboards"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"status\": \"success\",\n    \"message\": \"ok\",\n    \"data\": {\n        \"leaderboards\": [\n            {\n                \"user\": {\n                    \"id\": \"users-1\",\n                    \"name\": \"John Doe\",\n                    \"email\": \"john@example.com\",\n                    \"avatar\": \"https://generated-image-url.jpg\"\n                },\n                \"score\": 10\n            },\n            {\n                \"user\": {\n                    \"id\": \"users-2\",\n                    \"name\": \"Jane Doe\",\n                    \"email\": \"jane@example.com\",\n                    \"avatar\": \"https://generated-image-url.jpg\"\n                },\n                \"score\": 5\n            }\n        ]\n    }\n}"
+						}
+					]
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://forum-api.dicoding.dev/v1",
+			"type": "string"
+		},
+		{
+			"key": "authToken",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "threadId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "commentId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "userId",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
